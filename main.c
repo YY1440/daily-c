@@ -7,6 +7,7 @@
 #include<errno.h>
 #include<time.h>
 #include<memory.h>
+#include<ctype.h>
 
 
 //注意句末加分号，if的第一句后不用
@@ -3293,8 +3294,6 @@ int main()
 //	return 0;
 //}
 
-//#include<stdio.h>
-//
 //int main()
 //{
 //	char arr[100] = {0};
@@ -3349,6 +3348,824 @@ int main()
 //		}
 //			
 //		printf("%s\n",arr);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	char arr[100] = {0};
+//	fgets(arr,sizeof(arr),stdin);
+//	
+//	int i = 0,count = 0;
+//	while(arr[i] != '\n')
+//	{
+//		if(arr[i] == ' ' && arr[i + 1] != ' ')
+//		{
+//			count++;
+//		}
+//		i++;
+//	}
+//	
+//	if(arr[i] == '\n' && arr[i - 1] != ' ') count++;
+//	printf("%d",count);
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		char m = 0;
+//		scanf(" %c",&m);
+//		if(isdigit(m)) printf("number\n");
+//		else if(isalpha(m)) printf("letter\n");
+//		else printf("else\n");
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//long long calcfib(int n)
+//{
+//	if(n == 1 || n == 2) return 1;
+//	else
+//	{
+//		int a = 1,b = 1,c = 0;
+//		for(int i = 3;i <= n;i++)
+//		{
+//			c = (a + b) % 10007;
+//			a = b;
+//			b = c;
+//		}
+//		return c;
+//	}
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	while(scanf("%d",&n) != EOF)
+//	{
+//		if(n < 1) continue;
+//		
+//		long long fib = calcfib(n);
+//		printf("%d\n",fib);
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int n = 0,sum = 0;
+//	scanf("%d",&n);
+//	for(int i = 0;i < 3;i++)
+//	{
+//		int num = n % 10;
+//		sum += num;
+//		n /= 10;
+//	}
+//	printf("%d\n",sum);
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	if(n < 1 || n > 54) return 1;
+//	
+//	for(int i = 10000;i <= 999999;i++)
+//	{
+//		int len = 0,temp = i,rel = i,rel0 = i,j = 0;
+//		int arr[10] = {0};
+//	
+//		while(temp != 0)
+//		{
+//			len++;
+//			arr[j] = temp % 10;
+//			temp /= 10;
+//			j++;
+//		}
+//		int left = 0,right = len - 1;
+//		int flag = 1;
+//		while(left < right)
+//		{
+//			if(arr[left] != arr[right])
+//			{
+//				flag = 0;
+//				break;
+//			}
+//			left++;
+//			right--;
+//		}
+//		
+//		if(flag)
+//		{
+//			int sum = 0;
+//			while(rel != 0)
+//			{
+//				int num = rel % 10;
+//				sum += num;
+//				rel /= 10;
+//			}
+//			if(sum == n) printf("%d\n",rel0);
+//		}
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//long long fast_pow(long long base,long long exp)
+//{
+//	int rel = 1;
+//	while(exp)
+//	{
+//		if(exp % 2 == 1)
+//		{
+//			rel *= base;
+//		}
+//		base *= base;
+//		exp >>= 1;
+//	}
+//	return rel;
+//}
+//
+//void calc(int n)
+//{
+//	int arr[100] = {0};
+//	int temp = n,i = 0,j = 0,count = 0;
+//	while(temp != 0)
+//	{
+//		long long num1 = fast_pow(2,i),num2 = fast_pow(2,i + 1);
+//		if((num1 <= temp) && (num2 > temp))
+//		{
+//			arr[j] = i;
+//			j++;
+//			temp -= num1;
+//			count++;
+//			i = 0;
+//			continue;
+//		}
+//		i++;
+//	}
+//	
+//	for(int k = 0;k < count;k++)
+//	{
+//		printf("2");
+//		if(arr[k] > 2)
+//		{
+//			printf("(");
+//			calc(arr[k]);
+//			printf(")");
+//		}
+//		else if(arr[k] != 1)
+//		{
+//			printf("(%d)",arr[k]);
+//		}
+//		
+//		if(k < count - 1) printf("+");
+//	}
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	while(scanf("%d",&n) != EOF)
+//	{
+//		calc(n);
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//#include<string.h>
+//long long fast_pow(long long base,long long exp)
+//{
+//	int rel = 1;
+//	while(exp)
+//	{
+//		if(exp % 2 == 1)
+//		{
+//			rel *= base;
+//		}
+//		base *= base;
+//		exp >>= 1;
+//	}
+//	return rel;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	if(n < 1 || n > 10) return 1;
+//	getchar();
+//	
+//	while(n--)
+//	{
+//		char arr[10] = {0};
+//		fgets(arr,sizeof(arr),stdin);
+//		int len = strlen(arr) - 1;
+//		
+//		int i = 0,sum = 0;
+//		while(i < len)
+//		{
+//			if(isdigit(arr[i]))
+//			{
+//				int num = arr[i] - '0';
+//				sum += num*fast_pow(16,len - i - 1);
+//			}
+//			else
+//			{
+//				int num = arr[i] - 'A' + 10;
+//				sum += num*fast_pow(16,len - i - 1);
+//			}
+//			i++;
+//		}
+//		
+//		if(sum == 0)
+//		{
+//			printf("0\n");
+//			continue;
+//		}
+//		else
+//		{
+//			int arr0[10] = {0};
+//			int temp = sum,j = 0;
+//			while(temp > 0)
+//			{
+//				arr0[j] = temp % 8;
+//				temp /= 8;
+//				j++;
+//			}
+//			
+//			for(j = j - 1;j >= 0;j--)
+//			{
+//				printf("%d",arr0[j]);
+//			}
+//			printf("\n");
+//		}
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//#include<ctype.h>
+//#include<string.h>
+//
+//int main()
+//{
+//	char arr[1000] = {0};
+//	while(fgets(arr,sizeof(arr),stdin) != NULL)
+//	{
+//		int count1 = 0,count2 = 0,count3 = 0,count4 = 0;
+//		int len = strlen(arr);
+//		while(len > 0 && (arr[len - 1] == '\n' || arr[len - 1] == '\r'))
+//		{
+//			arr[len - 1] = '\0';
+//			len--;
+//		}
+//		
+//		if(len == 0) continue;
+//		
+//		for(int i = 0;i < len;i++)
+//		{
+//			unsigned char c = (unsigned char)arr[i];
+//			
+//			if(isdigit(c))
+//			{
+//				count1++;
+//			}
+//			else if(isupper(c))
+//			{
+//				count2++;
+//			}
+//			else if(islower(c))
+//			{
+//				count3++;
+//			}
+//			else
+//			{
+//				count4++;
+//			}
+//		}
+//		printf("%d %d %d %d\n",count1,count2,count3,count4);
+//	}
+//	return 0;
+//}
+
+//#include <stdio.h>
+//#include <ctype.h>
+//
+//int main() {
+//	int ch; 
+//	
+//	int count1 = 0, count2 = 0, count3 = 0, count4 = 0;
+//	
+//
+//	while ((ch = getchar()) != EOF) {
+//		
+//		if (ch == '\n' || ch == '\r') {
+//			continue; 
+//		}
+//		
+//		if (isdigit(ch)) {
+//			count1++;
+//		} else if (isupper(ch)) {
+//			count2++;
+//		} else if (islower(ch)) {
+//			count3++;
+//		} else {
+//			count4++;
+//		}
+//	}
+//	
+//	printf("%d %d %d %d\n", count1, count2, count3, count4);
+//	
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	int arr[10][10] = {0};
+//	for(int i = 0;i < n;i++)
+//	{
+//		for(int j = 0;j < n;j++)
+//		{
+//			scanf("%d",&arr[i][j]);
+//		}
+//	}
+//	
+//	for(int i = 0;i < n;i++)
+//	{
+//		for(int j = 0;j < n;j++)
+//		{
+//			int num = arr[i][j] + arr[j][i];
+//			printf("%d ",num);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	while(scanf("%d",&n) != EOF)
+//	{
+//		if(n > 45 || n < 1) continue;
+//		
+//		int a = 1,b = 1,c = 0;
+//		int arr[50] = {0};
+//		
+//		if(n >= 2)
+//		{
+//			for(int i = 3;i <= n;i++)
+//			{
+//				c = a + b;
+//				a = b;
+//				b = c;
+//				arr[i - 3] = c;
+//			}
+//			
+//			for(int j = n - 3;j >= 0;j--)
+//			{
+//				printf("%d ",arr[j]);
+//			}
+//			printf("1 1\n");
+//		}
+//		else
+//		{
+//			printf("1\n");
+//		}
+//	}
+//	return 0;
+//}
+
+//int cmp(const void* e1,const void* e2)
+//{
+//	return *(int*)e2 - *(int*)e1;
+//}
+//
+//int main()
+//{
+//	int n = 0,m = 0;
+//	static int arr[100005] = {0};
+//	while(scanf("%d%d",&n,&m) != EOF)
+//	{
+//		if(n > 100000 || n < 1 || m > 100000 || m < 1 || m > n) continue;
+//		
+//		for(int i = 0;i < n;i++)
+//		{
+//			scanf("%d",&arr[i]);
+//		}
+//		
+//		qsort(arr,n,sizeof(int),cmp);
+//		printf("%d\n",arr[m - 1]);
+//	}
+//	return 0;
+//}
+
+//void swapByPointer(int* A,int* B)
+//{
+//	int temp = *A;
+//	*A = *B;
+//	*B = temp;
+//}
+//
+//int main()
+//{
+//	int a = 0,b = 0;
+//	scanf("%d%d",&a,&b);
+//	
+//	swapByPointer(&a,&b);
+//	printf("%d %d\n",a,b);
+//	return 0;
+//}
+
+//int main()
+//{
+//	char ch;
+//	while((ch = getchar()) != '\n')
+//	{
+//		ch += 32;
+//		printf("%c",ch);
+//	}
+//	printf("\n");
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//int main()
+//{
+//	float n = 0;
+//	scanf("%f",&n);
+//	float arr[13] = {0};
+//	for(int i = 0;i < 12;i++)
+//	{
+//		scanf("%f",&arr[i]);
+//	}
+//	
+//	float max = arr[0];
+//	for(int j = 1;j < 12;j++)
+//	{
+//		if(max < arr[j])
+//		{
+//			max = arr[j];
+//		}
+//	}
+//	
+//	printf("%.2f\n",max*n);
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	int flag = 1;
+//	for(int i = 0;i < n / 5;i++)
+//	{
+//		for(int j = 0;j < n / 3;j++)
+//		{
+//			for(int k = 0;k < n;k += 3)
+//			{
+//				if((5*i + 3*j + k / 3) == n && (i + j + k) == n)
+//				{
+//					printf("%d %d %d\n",i,j,k);
+//					flag = 0;
+//				}
+//			}
+//		}
+//	}
+//	
+//	if(flag) printf("NO\n");
+//	return 0;
+//}
+
+//#include <stdio.h>
+//#include <string.h>
+//
+//int main() 
+//{
+//	int n = 0;
+//	if(scanf("%d", &n) != 1) return 1;
+//	
+//	// 消除 scanf 留下的换行符，防止影响后面的 fgets
+//	getchar(); 
+//	
+//	// 十六进制对应二进制的映射表
+//	char hex_to_bin[16][5] = {
+//		"0000", "0001", "0010", "0011",
+//		"0100", "0101", "0110", "0111",
+//		"1000", "1001", "1010", "1011",
+//		"1100", "1101", "1110", "1111"
+//	};
+//	
+//	char hex_str[100005];
+//	char bin_str[400005];
+//	char oct_str[150005];
+//	
+//	while(n--) 
+//	{
+//		fgets(hex_str,sizeof(hex_str),stdin);
+//		
+//		int len = strlen(hex_str);
+//		while (len > 0 && (hex_str[len-1] == '\n' || hex_str[len-1] == '\r')) 
+//		{
+//			hex_str[--len] = '\0';
+//		}
+//		
+//		if (len == 0) 
+//		{ 
+//			n++; 
+//			continue; 
+//		}
+//		
+//		// 1. 十六进制转二进制
+//		int bin_len = 0;
+//		for(int i = 0;i < len;i++) 
+//		{
+//			int val = 0;
+//			if (hex_str[i] >= '0' && hex_str[i] <= '9')
+//			{
+//				val = hex_str[i] - '0';
+//			} 
+//			else 
+//			{
+//				val = hex_str[i] - 'A' + 10;
+//			}
+//
+//			for(int j = 0;j < 4;j++)
+//			{
+//				bin_str[bin_len++] = hex_to_bin[val][j];
+//			}
+//		}
+//		bin_str[bin_len] = '\0';
+//		
+//		// 2. 二进制转八进制前，需要对齐
+//		// 八进制是 3 位一组，所以二进制长度必须是 3 的倍数
+//		int pad = (3 - (bin_len % 3)) % 3; // 计算需要补几个 0
+//		int oct_len = 0;
+//		
+//		// 如果需要补 0，先手动计算最前面那一组
+//		int start = 0;
+//		if(pad > 0)
+//		{
+//			int val = 0;
+//			for (int i = 0; i < pad; i++)
+//			{
+//				val = val * 2 + 0; // 补的 0
+//			}
+//			for (int i = 0; i < 3 - pad; i++) 
+//			{
+//				val = val * 2 + (bin_str[i] - '0');
+//			}
+//			oct_str[oct_len++] = val + '0';
+//			start = 3 - pad;
+//		}
+//		
+//		// 每次取 3 个二进制位转换为 1 个八进制位
+//		for (int i = start; i < bin_len; i += 3) {
+//			int val = (bin_str[i] - '0') * 4 + (bin_str[i+1] - '0') * 2 + (bin_str[i+2] - '0');
+//			oct_str[oct_len++] = val + '0';
+//		}
+//		oct_str[oct_len] = '\0';
+//		
+//		// 3. 去掉前导 0 并输出
+//		int first_non_zero = 0;
+//		while (first_non_zero < oct_len - 1 && oct_str[first_non_zero] == '0') {
+//			first_non_zero++;
+//		}
+//		
+//		// 输出结果
+//		printf("%s\n", oct_str + first_non_zero);
+//	}
+//	
+//	return 0;
+//}
+
+//#include<stdio.h>
+//#include<string.h>
+//
+//int main()
+//{
+//	char a[100] = {0};
+//	char b[100] = {0};
+//	fgets(a,sizeof(a),stdin);
+//	fgets(b,sizeof(b),stdin);
+//	int len1 = strlen(a) - 1;
+//	int len2 = strlen(b) - 1;
+//	
+//	char *p1 = a,*p2 = b;
+//	int count1 = 0,count2 = 0,flag = 0;
+//	int x = 0;
+//	while(1)
+//	{
+//		if(*p2 != *p1)
+//		{
+//			if(count1 == len1) 
+//			{
+//				printf("NO\n");
+//				break;
+//			}
+//			
+//			if(flag == 0) p1++;
+//			else 
+//			{
+//				p1 = p1 - flag + 1;
+//				flag = 0;
+//			}
+//			count1++;
+//			p2 = b;
+//			count2 = 0;
+//		}
+//		else if(*p1 == *p2)
+//		{
+//			flag++;
+//			count1++;
+//			count2++;
+//			p1++;
+//			p2++;
+//			if(count2 == len2)
+//			{
+//				x = 1;
+//				break;
+//			}
+//			else if(count1 == len1 && count2 != len2)
+//			{
+//				printf("NO\n");
+//				break;
+//			}
+//		}
+//	}
+//	
+//	if(x)
+//	{
+//		int i = 0;
+//		while(i < len1 - count1)
+//		{
+//			*(p1 - len2 + i) = *(p1 + i);
+//			i++;
+//		}
+//		*(p1 + i + 1) = '\0';
+//		
+//		if(strcmp(a,b) == 0) printf("NULL\n");
+//		else
+//		{
+//			for(int j = 0;j < count1 - len2 + i;j++)
+//			{
+//				printf("%c",a[j]);
+//			}
+//		}
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//
+//float calcC(float r)
+//{
+//	return 3.14*2*r;
+//}
+//
+//float calcS(float r)
+//{
+//	return r*r*3.14;
+//}
+//
+//int main()
+//{
+//	int r = 0;
+//	scanf("%d",&r);
+//	
+//	float c = calcC(r);
+//	float s = calcS(r);
+//	printf("直径=%d\n周长=%.2f\n面积=%.2f\n",2*r,c,s);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int p = 0;
+//	scanf("%d",&p);
+//	
+//	char* catagory[100];
+//	for(int i = 0;i < p;i++)
+//	{
+//		char temp[100] = {0};
+//		scanf("%s",temp);
+//		catagory[i] = (char*)malloc(strlen(temp) + 1);
+//	}
+//	
+//	int p = 0;
+//	scanf("%d",&p);
+//	
+//	char* catagory[100];
+//	for(int i = 0;i < p;i++)
+//	{
+//		char temp[100] = {0};
+//		scanf("%s",temp);
+//		catagory[i] = (char*)malloc(strlen(temp) + 1);
+//	}
+//	
+//	
+//	
+//	
+//	for(int z = 0;z < p;z++)
+//	{
+//		free(catagory[z]);
+//		catagory = NULL;
+//	}
+//	return 0;
+//}
+
+//#include<stdio.h>
+//#include<math.h>
+//
+//int is_su(int a)
+//{
+//	if(a < 2) return 0;
+//	else if(a == 2) return 1;
+//	else if(a % 2 == 0 && a > 2) return 0;
+//	else if(a >= 9 && a % 2 != 0)
+//	{
+//		for(int i = 3;i <= sqrt(a);i++)
+//		{
+//			if(a % i == 0) return 0;
+//		}
+//		return 1;
+//	}
+//	else return 1;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	while(n--)
+//	{
+//		int m = 0,k = 0;
+//		scanf("%d%d",&m,&k);
+//	
+//		int a = m + 1;
+//		int count = 0;
+//		while(count < k)
+//		{
+//			if(is_su(a))
+//			{
+//				count++;
+//				printf("%d ",a);
+//			}
+//			a++;
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		int arr[5][5] = {0};
+//		for(int i = 0;i < 5;i++)
+//		{
+//			for(int j = 0;j < 5;j++)
+//			{
+//				scanf("%d",&arr[i][j]);
+//			}
+//		}
+//		
+//		int sum = 0;
+//		for(int i = 0;i < 5;i++)
+//		{
+//			for(int j = 0;j < 5;j++)
+//			{
+//				if(i + j == 4 || i == j) sum += arr[i][j];
+//			}
+//		}
+//		printf("%d\n",sum);
 //	}
 //	return 0;
 //}

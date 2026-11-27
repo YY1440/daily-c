@@ -4169,3 +4169,337 @@ int main()
 //	}
 //	return 0;
 //}
+
+//int gcd(int a,int b)
+//{
+//	while(b != 0)
+//	{
+//		int temp = a % b;
+//		a = b;
+//		b = temp;
+//	}
+//	return a;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		int arr[10] = {0};
+//		int i = 0;
+//		while(scanf("%d",&arr[i]) != EOF)
+//		{
+//			i++;
+//			int ch = getchar();
+//			if(ch == '\n') break;
+//		}
+//		
+//		int rel = gcd(arr[i],arr[i - 1]);
+//		for(int j = i - 2;j > 0;j--)
+//		{
+//			rel = gcd(rel,arr[j]);
+//		}
+//		printf("%d\n",rel);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	while(n--)
+//	{
+//		int num = 0;
+//		scanf("%d",&num);
+//		int c = 1;
+//		if(num > 10)
+//		{
+//			int m = num % 10;
+//			for(int i = 2;i <= m;i++)
+//			{
+//				c *= i;
+//			}
+//		}
+//		else
+//		{
+//			for(int i = 2;i <= num;i++)
+//			{
+//				c *= i;
+//			}
+//		}
+//		
+//		int rel = c % 10;
+//		printf("%d\n",rel);
+//	}
+//	return 0;
+//}
+
+
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	while(n--)
+//	{
+//		int m = 0;
+//		scanf("%d",&m);
+//		int mul = 1;
+//		
+//		for(int i = 2;i <= m;i++)
+//		{
+//			mul *= i;
+//			while(mul % 10 == 0)
+//			{
+//				mul /= 10;
+//			}
+//			
+//			mul %= 100000;
+//		}
+//		int rel = mul % 10;
+//		printf("%d\n",rel);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	char num1[10] = "123456789";
+//	char num2[10] = "987654321";
+//	
+//	int len1 = strlen(num1);
+//	int len2 = strlen(num2);
+//	
+//	int num11[10] = {0};
+//	int num22[10] = {0};
+//	for(int i = 0;i < len1;i++)
+//	{
+//		num11[i] = num1[len1 - 1 - i] - '0';
+//		num22[i] = num2[len2 - 1 - i] - '0';
+//	}
+//	
+//	int rel[20] = {0};
+//	for(int i = 0;i < len1;i++)
+//	{
+//		for(int j = 0;j < len2;j++)
+//		{
+//			rel[i + j] += num11[i]*num22[j];
+//		}
+//	}
+//	
+//	for(int k = 0;k < len1 + len2;k++)
+//	{
+//		if(rel[k] >= 10)
+//		{
+//			rel[k + 1] += rel[k] / 10;
+//			rel[k] %= 10;
+//		}
+//	}
+//	
+//	int h = len1 + len2 - 1;
+//	while(rel[h] == 0) h--;
+//	
+//	for(int x = h;x >= 0;x--)
+//	{
+//		printf("%d",rel[x]);
+//	}
+//	printf("\n");
+//	return 0;
+//}
+
+//int calc(int num,int k)
+//{
+//
+//	int mul = 1,mul0 = 1,mul1 = 1;
+//	
+//	for(int i = num - 1;i > num - k - 1;i--)
+//	{
+//		mul *= i;
+//	}
+//	for(int j = 2;j <= k;j++)
+//	{
+//		mul0 *= j;
+//	}
+//	for(int h = 2;h < k;h++)
+//	{
+//		mul1 *= h;
+//	}
+//	
+//	int rel = (mul / mul1) / mul0;
+//	
+//	return rel;
+//}
+//
+//int main()
+//{
+//	int n = 0,k = 0;
+//	while(scanf("%d%d",&n,&k) != EOF)
+//	{
+//		if(n < k) return 0;
+//		
+//		int num = n - k;
+//		if(num < k) k = num;
+//		int sum = 1;
+//		for(int i = 2;i <= k;i++)
+//		{
+//			sum += calc(num,i);
+//		}
+//		printf("%d\n",sum);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0,k = 0;
+//	
+//	int dp[105][10] = {0};
+//	dp[0][0] = 1;
+//	
+//	for(int i = 1;i <= 100;i++)
+//	{
+//		for(int j = 1;j <= 6;j++)
+//		{
+//			if(i >= j) dp[i][j] = dp[i - 1][j - 1] + dp[i - j][j];
+//		}
+//	}
+//	
+//	while(scanf("%d%d",&n,&k) != EOF)
+//	{
+//		if(n < k) printf("0\n");
+//		else printf("%d\n",dp[n][k]);
+//	}
+//	return 0;
+//}
+
+//long long calcfib(int m)
+//{
+//	if(m == 1 || m == 2 || m == 3) return 1;
+//	
+//	int i = 4;
+//	long long fib = 0;
+//	long long fib1 = 1,fib2 = 1,fib3 = 1;
+//	while(i <= m)
+//	{
+//		fib = 5*fib1 + 3*fib2 + 2*fib3;
+//		fib1 = fib2;
+//		fib2 = fib3;
+//		fib3 = fib;
+//		i++;
+//	}
+//	return fib;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		int m = 0;
+//		scanf("%d",&m);
+//		
+//		long long rel = calcfib(m);
+//		printf("%lld\n",rel);
+//		
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	long long n = 0;
+//	
+//	while(scanf("%lld",&n) != EOF)
+//	{
+//		long long mul = 1;
+//		for(int i = 2;i <= n;i++)
+//		{
+//			mul *= i;
+//		}
+//		printf("%lld\n",mul);
+//	}
+//	return 0;
+//}
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int arr[15] = {0};
+//	for(int i = 0;i < 10;i++)
+//	{
+//		scanf("%d",&arr[i]);
+//	}
+//	
+//	int min = arr[0],max = arr[0];
+//	int count1 = 0,count2 = 0;
+//	for(int j = 1;j < 10;j++)
+//	{
+//		if(min > arr[j]) 
+//		{
+//			min = arr[j];
+//			count1 = j;
+//		}
+//	}
+//	int temp = arr[0];
+//	arr[0] = min;
+//	arr[count1] = temp;
+//	
+//
+//	for(int j = 1;j < 10;j++)
+//	{
+//		if(max < arr[j]) 
+//		{
+//			max = arr[j];
+//			count2 = j;
+//		}
+//	}
+//	temp = arr[9];
+//	arr[9] = max;
+//	arr[count2] = temp;
+//	
+//	for(int k = 0;k < 10;k++)
+//	{
+//		printf("%d ",arr[k]);
+//	}
+//	printf("\n");
+//	return 0;
+//}
+//#include<stdio.h>
+//int main()
+//{
+//	int n = 0,m = 0;
+//	while(scanf("%d%d",&n,&m) != EOF)
+//	{
+//		int arr[105] = {0};
+//		for(int i = 0;i < n;i++)
+//		{
+//			scanf("%d",&arr[i]);
+//		}
+//		
+//		for(int j = 0;j < n - 1;j++)
+//		{
+//			for(int k = 0;k < n - j - 1;k++)
+//			{
+//				if(arr[k] < arr[k + 1])
+//				{
+//					int temp = arr[k];
+//					arr[k] = arr[k + 1];
+//					arr[k + 1] = temp;
+//				}
+//			}
+//		}
+//		
+//		for(int h = 0;h < m;h++)
+//		{
+//			printf("%d ",arr[h]);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}

@@ -4503,3 +4503,233 @@ int main()
 //	}
 //	return 0;
 //}
+
+//int calc(int n,char ori,char mid,char rel)
+//{
+//	static int count = 0;
+//	if(n == 1)
+//	{
+//		printf("%c->%c\n",ori,rel);
+//		count++;
+//		return count;
+//	}
+//	
+//	calc(n - 1,ori,rel,mid);
+//	printf("%c->%c\n",ori,rel);
+//	count++;
+//	calc(n - 1,mid,ori,rel);
+//	
+//	return count;
+//}
+//
+//int main()
+//{
+//	int n = 0;
+//	while(scanf("%d",&n) != EOF)
+//	{
+//		int count = calc(n,'A','B','C');
+//		printf("%d\n",count);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int year = 0;
+//	int count[60] = {0};
+//	count[0] = 1,count[1] = 2,count[2] = 3,count[3] = 4;
+//	
+//	for(int i = 4;i <= 54;i++)
+//	{
+//		count[i] = count[i - 1] + count[i - 3];
+//	}
+//	
+//	while(scanf("%d",&year) != EOF)
+//	{
+//		printf("%d\n",count[year - 1]);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	
+//	long long dp[22] = {0};
+//	dp[2] = 1,dp[1] = 0;
+//	
+//	for(int i = 3;i <= 20;i++)
+//	{
+//		dp[i] = (i - 1)*(dp[i - 1] + dp[i - 2]);
+//	}
+//	
+//	while(scanf("%d",&n) != EOF)
+//	{
+//		long long mul = 1;
+//		for(int j = 2;j <= n;j++)
+//		{
+//			mul *= j;
+//		}
+//		double p = (double)dp[n] / mul;
+//		printf("%.2f%%\n",p*100);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0,m = 0;
+//	scanf("%d%d",&n,&m);
+//	
+//	int arr[100][100] = {0};
+//	for(int i = 0;i < m;i++)
+//	{
+//		scanf("%d%d",&arr[i][0],&arr[i][1]);
+//	}
+//	
+//	int mul = 0,len = 0;
+//	while(len < n)
+//	{
+//		int j = 0,count = 0;
+//		int max = arr[0][1];
+//		for(;j < m;j++)
+//		{
+//			if(arr[j][1] > max)
+//			{
+//				max = arr[j][1];
+//				count = j;
+//			}
+//		}
+//		
+//		if(len + arr[count][0] <= n)
+//		{
+//			mul += arr[count][1]*arr[count][0];
+//			len += arr[count][0];
+//		}
+//		
+//		if(max == 0) break;
+//		arr[count][0] = 0,arr[count][1] = 0;
+//		
+//		
+//	}
+//	
+//	printf("%d\n",mul);
+//	return 0;
+//}
+
+//int my_max(int a,int b)
+//{
+//	return a > b ? a : b;
+//}
+//
+//int main()
+//{
+//	int n = 0,m = 0;
+//	scanf("%d%d",&n,&m);
+//	
+//	int arr[30][3] = {0};
+//	for(int i = 0;i < m;i++)
+//	{
+//		scanf("%d%d",&arr[i][0],&arr[i][1]);
+//	}
+//	
+//	int dp[30005] = {0};
+//	for(int j = 0;j < m;j++)
+//	{
+//		for(int k = arr[j][0];k <= n;k++)
+//		{
+//			int val = arr[j][0]*arr[j][1];
+//			dp[k] = my_max(dp[k],dp[k - arr[j][0]] + val);
+//		}
+//	}
+//	printf("%d\n",dp[n]);
+//	return 0;
+//}
+
+//#include<stdio.h>
+//#include<string.h>
+//
+//int calc(char* line,int len,int ta,int tb,int tc)
+//{
+//	int i = 0,time = 0;
+//	while(i < len)
+//	{
+//		if(line[i] == 'A') time += ta;
+//		else if(line[i] == 'B') time += tb;
+//		else time += tc;
+//		i++;
+//	}
+//	return time;
+//}
+//
+//int main()
+//{
+//	int n,l,k,y;
+//	scanf("%d%d%d%d",&n,&l,&k,&y);
+//	
+//	char line1[105] = {0},line2[105] = {0},line3[105] = {0};
+//	scanf("%s%s%s",line1,line2,line3);
+//	
+//	int ta = l + k + y;
+//	int tb = 2*l + k;
+//	int tc = 3*l + 3*k + 2*y;
+//	
+//	int len1 = strlen(line1);
+//	int len2 = strlen(line2);
+//	int len3 = strlen(line3);
+//	
+//	int t1 = calc(line1,len1,ta,tb,tc);
+//	int t2 = calc(line2,len2,ta,tb,tc);
+//	int t3 = calc(line3,len3,ta,tb,tc);
+//	
+//	int min = t1;
+//	if(min > t2) min = t2;
+//	if(min > t3) min = t3;
+//	
+//	printf("%d\n",min);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n,l,k,y;
+//	scanf("%d%d%d%d",&n,&l,&k,&y); 
+//	
+//	char* line = (char*)malloc(100*n*sizeof(char));
+//	if(line == NULL)
+//	{
+//		perror("malloc failed:");
+//		return 1;
+//	}
+//	
+//	for(int i = 0;i < n;i++)
+//	{
+//		scanf("%s",(line + 100*i));
+//	}
+//	
+//	int ta = l + k + y;
+//	int tb = 2*l + k;
+//	int tc = 3*l + 3*k + 2*y;
+//	
+//	int t = 1000;
+//	while(n > 0)
+//	{
+//		n--;
+//		
+//		int temp = 0;
+//		int len = strlen(line + 100*n);
+//		for(int i = 0;i < len;i++)
+//		{
+//			if(line[i + 100*n] == 'A') temp += ta;
+//			else if(line[i + 100*n] == 'B') temp += tb;
+//			else if(line[i + 100*n] == 'C') temp += tc;
+//		}
+//		
+//		if(temp < t) t = temp;
+//	}
+//	printf("%d\n",t);
+//	
+//	free(line);
+//	line = NULL;
+//	return 0;
+//}

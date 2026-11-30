@@ -4733,3 +4733,95 @@ int main()
 //	line = NULL;
 //	return 0;
 //}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	int dp[12][12] = {0};
+//	dp[0][0] = 1;
+//	
+//	int m = 1;
+//	while(m <= n)
+//	{
+//		for(int i = 1;i <= m;i++)
+//		{
+//			dp[i][0] = 1;
+//			for(int j = 1;j <= m;j++)
+//			{
+//				if(j == m) dp[i][j] = 1;
+//				else dp[i][j] = dp[i - 1][j] + dp[i - 1][j - 1];
+//			}
+//		}
+//		m++;
+//	}
+//	
+//	for(int k = 0;k < n;k++)
+//	{
+//		for(int h = 0;h < n;h++)
+//		{
+//			if(dp[k][h] == 0) continue;
+//			printf("%-4d",dp[k][h]);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
+//#include<stdio.h>
+//
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	int dp[16][16] = {0};
+//	
+//	int num = 1;
+//	int top = 0,bottom = n - 1,left = 0,right = n - 1;
+//	while(num <= n*n)
+//	{
+//		for(int i = left;i <= right;i++)
+//		{
+//			dp[top][i] = num;
+//			num++;
+//		}
+//		top++;
+//		for(int j = top;j <= bottom;j++)
+//		{
+//			dp[j][right] = num;
+//			num++;
+//		}
+//		right--;
+//		
+//		if(top <= bottom)
+//		{
+//			for(int k = right;k >= left;k--)
+//			{
+//				dp[bottom][k] = num;
+//				num++;
+//			}
+//			bottom--;
+//		}
+//		
+//		if(left <= right)
+//		{
+//			for(int h = bottom;h >= top;h--)
+//			{
+//				dp[h][left] = num;
+//				num++;
+//			}
+//			left++;
+//		}
+//	}
+//	
+//	for(int x = 0;x < n;x++)
+//	{
+//		for(int y = 0;y < n;y++)
+//		{
+//			printf("%-5d",dp[x][y]);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}

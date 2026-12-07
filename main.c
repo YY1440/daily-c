@@ -5393,3 +5393,172 @@ int main()
 //	}
 //	return 0;
 //}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		int m = 0;
+//		scanf("%d",&m);
+//		if(m < 0) 
+//		{
+//			printf("error\n");
+//			continue;
+//		}
+//		else if(m == 0) 
+//		{
+//			printf("0\n");
+//			continue;
+//		}
+//		
+//		double x = 1.0;
+//		double y = 0.0;
+//		while(fabs(x - y) >= 0.00001)
+//		{
+//			y = x;
+//			x = (x + m / x) / 2;
+//		}
+//		
+//		printf("%.5f\n",y);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int m = 0;
+//	scanf("%d",&m);
+//	
+//	while(m--)
+//	{
+//		int arr[1005] = {0};
+//		int i = 0;
+//		while(1)
+//		{
+//			scanf("%d",&arr[i]);
+//			if(arr[i] == 0) break;
+//			i++;
+//		}
+//		
+//		for(int j = 0;j < i - 1;j++)
+//		{
+//			for(int k = 0;k < i - 1 - j;k++)
+//			{
+//				if(arr[k] > arr[k + 1])
+//				{
+//					int temp = arr[k];
+//					arr[k] = arr[k + 1];
+//					arr[k + 1] = temp;
+//				}
+//			}
+//		}
+//		
+//		if(arr[0] != 1) 
+//		{
+//			printf("1\n");
+//			continue;
+//		}
+//		else if(arr[1] != 2)
+//		{
+//			printf("2\n");
+//			continue;
+//		}
+//		
+//		int d = arr[1] - arr[0];
+//		int flag = 0,h = 1;
+//		for(;h < i - 1;h++)
+//		{
+//			if(arr[h + 1] - arr[h] != d)
+//			{
+//				flag = 1;
+//				break;
+//			}
+//		}
+//		
+//		if(flag) printf("%d\n",h + 2);
+//		else printf("%d\n",h + 2);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		int m = 0;
+//		scanf("%d",&m);
+//		
+//		int flag = 1;
+//		while(flag)
+//		{
+//			if(m % 2 == 0) m /= 2;
+//			else if(m % 3 == 0) m /= 3;
+//			else if(m % 5 == 0)m /= 5;
+//			else flag = 0;
+//		}
+//		
+//		if(m != 1) printf("false\n");
+//		else printf("true\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	char arr[105] = {0};
+//	fgets(arr,105,stdin);
+//	
+//	int len = strlen(arr);
+//	for(int i = 0;i < len;i++)
+//	{
+//		if(isalpha(arr[i]))
+//		{
+//			if((arr[i] < 87 && arr[i] >= 65) || (arr[i] < 119 && arr[i] >= 97))
+//			{
+//				arr[i] += 4;
+//			}
+//			else arr[i] -= 22;
+//		}
+//	}
+//	printf("%s\n",arr);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		int x = 0,y = 0;
+//		scanf("%d%d",&x,&y);
+//		
+//		for(int i = 0;i <= y / 3;i++)
+//		{
+//			for(int j = 0;j <= y / 2;j++)
+//			{
+//				for(int k = 0;k <= y;k++)
+//				{
+//					if(i + j + k == x && 3*i + 2*j + k == y)
+//					{
+//						printf("%d %d %d\n",i,j,k);
+//					}
+//				}
+//			}
+//		}
+//	}
+//	return 0;
+//}
+
+int main()
+{
+	
+	return 0;
+}

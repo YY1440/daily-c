@@ -5557,6 +5557,231 @@ int main()
 //	return 0;
 //}
 
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	int arr[105] = {0};
+//	for(int i = 0;i < n;i++)
+//	{
+//		scanf("%d",&arr[i]);
+//	}
+//	
+//	for(int j = 0;j < n - 1;j++)
+//	{
+//		for(int k = 0;k < n - 1 - j;k++)
+//		{
+//			if(arr[k] > arr[k + 1])
+//			{
+//				int temp = arr[k];
+//				arr[k] = arr[k + 1];
+//				arr[k + 1] = temp;
+//			}
+//		}
+//		
+//		for(int h = 0;h < n;h++)
+//		{
+//			printf("%d ",arr[h]);
+//		}
+//		printf("\n");
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	while(n--)
+//	{
+//		getchar();
+//		char ch = getchar();
+//		if(ch <= 'z' && ch >= 'a')
+//		{
+//			printf("%c\n",ch - 32);
+//			continue;
+//		}
+//		else if(ch <= 'Z' && ch >= 'A')
+//		{
+//			printf("%c\n",ch + 32);
+//			continue;
+//		}
+//		else 
+//		{
+//			printf("error\n");
+//			continue;
+//		}
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	n %= 10;
+//	
+//	int arr[12] = {0};
+//	int arr0[12] = {0};
+//	
+//	for(int i = 0;i < 10;i++)
+//	{
+//		scanf("%d",&arr[i]);
+//	}
+//	
+//	for(int j = 0;j < 10 - n;j++)
+//	{
+//		arr0[j] = arr[n + j];
+//	}
+//	for(int k = 0;k < n;k++)
+//	{
+//		arr0[10 - n + k] = arr[k];
+//	}
+//	
+//	for(int h = 0;h < 10;h++)
+//	{
+//		printf("%d ",arr0[h]);
+//	}
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	int flag0 = 1;
+//	for(int i = 10000;i <= 999999;i++)
+//	{
+//		int temp = i,x = 0;
+//		int arr[10] = {0};
+//		while(temp != 0)
+//		{
+//			arr[x] = temp % 10;
+//			x++;
+//			temp /= 10;
+//		}
+//		
+//		int left = 0,right = x - 1;
+//		int flag = 1;
+//		while(left < right)
+//		{
+//			if(arr[left] != arr[right]) 
+//			{
+//				flag = 0;
+//				break;
+//			}
+//			left++;
+//			right--;
+//		}
+//		
+//		if(flag)
+//		{
+//			int sum = 0,temp0 = i;
+//			while(temp0 != 0)
+//			{
+//				sum += temp0 % 10;
+//				temp0 /= 10;
+//			}
+//			if(sum == n)
+//			{
+//				printf("%d\n",i);
+//				flag0 = 0;
+//			}
+//		}
+//	}
+//	
+//	if(flag0) printf("-1\n");
+//	return 0;
+//}
+
+//int main()
+//{
+//	int a = 0,n = 0;
+//	scanf("%d%d",&a,&n);
+//	
+//	int sum = a;
+//	for(int i = 0;i < n - 1;i++)
+//	{
+//		a = a*10 + a;
+//		sum += a;
+//	}
+//	printf("%d\n",sum);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int t = 0;
+//	scanf("%d",&t);
+//	
+//	while(t--)
+//	{
+//		int n = 0,step = 0;
+//		scanf("%d",&n);
+//		
+//		while(1)
+//		{
+//			if(n == 1) 
+//			{
+//				printf("%d\n",step);
+//				break;
+//			}
+//			else
+//			{
+//				if(n % 2 != 0) n = 3*n + 1; 
+//				n /= 2;
+//				step++;
+//			}
+//		}
+//	}
+//	return 0;
+//}
+
+//int isleapyear(int year)
+//{
+//	if((year % 4 == 0 && year % 100 != 0) || year % 400 == 0) return 1;
+//	else return 0;
+//}
+//
+//int main()
+//{
+//	int date[5] = {0};
+//	scanf("%d-%d-%d",&date[0],&date[1],&date[2]);
+//	
+//	int a = 0;
+//	for(int i = 1900;i < date[0];i++)
+//	{
+//		if(isleapyear(i)) a += 2;
+//		else a += 1;
+//	}
+//	
+//	int month[15] = {31,28,31,30,31,30,31,31,30,31,30,31};
+//	int b = 0,flag = isleapyear(date[0]);
+//	for(int i = 0;i < date[1] - 1;i++)
+//	{
+//		if(i == 1 && flag)
+//		{
+//			b += 29;
+//			b %= 7;
+//			continue;
+//		}
+//		b += month[i];
+//		b %= 7;
+//	}
+//	
+//	int c = (date[2] - 1) % 7;
+//	
+//	int res = (a + b + c) % 7;
+//	
+//	char* week[10] = {"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"};
+//	
+//	printf("%s\n",week[res]);
+//	return 0;
+//}
+
 int main()
 {
 	

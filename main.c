@@ -5782,8 +5782,138 @@ int main()
 //	return 0;
 //}
 
+//int main()
+//{
+//	int n = 0;
+//	scanf("%d",&n);
+//	
+//	int num = n / 10;
+//	int el = (num / 5)*2;
+//	
+//	int temp = num % 5;
+//	el += temp / 3;
+//	
+//	int res = num + el;
+//	printf("%d\n",res);
+//	
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n = 0,k = 0;
+//	scanf("%d%d",&n,&k);
+//	
+//	int arr[1000] = {0};
+//	for(int i = 0;i < n;i++)
+//	{
+//		scanf("%d",&arr[i]);
+//	}
+//	
+//	int count = 0,w = 0;
+//	for(int j = 0;j < n;j++)
+//	{
+//		w += arr[j];
+//		if(w >= k)
+//		{
+//			count++;
+//			w = 0;
+//		}
+//		else if(j == n - 1) count++;
+//	}
+//	
+//	printf("%d\n",count);
+//	return 0;
+//}
+
+//int main()
+//{
+//	int n;
+//	scanf("%d",&n);
+//	
+//	if (n == 0)
+//	{
+//		printf("零圆\n");
+//		return 0;
+//	}
+//	else if (n < 0) 
+//	{
+//		printf("负");
+//		n = -n;
+//	}
+//	
+//	int temp = n,count = 0;
+//	int arr[10] = {0};
+//	while (temp)
+//	{
+//		arr[count++] = temp % 10;
+//		temp /= 10;
+//	}
+//	
+//	char* ch[10] = {"零","壹","贰","叁","肆","伍","陆","柒","捌","玖"};
+//	char* unit[7] = {"","拾","佰","仟","万","拾","佰"};
+//	
+//	int zero = 0;
+//	
+//	for(int i = count - 1; i >= 0; i--)
+//	{
+//		if (arr[i] != 0)
+//		{
+//			if (zero) {
+//				printf("零");
+//				zero = 0;
+//			}
+//			printf("%s%s", ch[arr[i]], unit[i]);
+//		}
+//		else
+//		{
+//			if(i == 4)
+//			{
+//				printf("万");
+//			}
+//			if(i > 0) 
+//			{
+//				zero = 1; 
+//			}
+//		}
+//	}
+//	printf("圆\n");
+//	return 0;
+//}
+
+//int main()
+//{
+//	char arr[10] = {0};
+//	scanf("%s",arr);
+//	
+//	int sum = 0,j = 1;
+//	for(int i = 5;i > 1;i--)
+//	{
+//		if(arr[i] > '0' && arr[i] < '9')
+//		{
+//			sum += (arr[i] - '0')*j;
+//		}
+//		else
+//		{
+//			sum += (arr[i] - 87)*j;
+//		}
+//		j *= 16;
+//	}
+//	
+//	printf("%d\n",sum);
+//	return 0;
+//}
+
 int main()
 {
+	int n = 0,k = 0,m = 0;
+	scanf("%d%d%d",&n,&k,&m);
 	
+	int count = 1,remain = n;
+	while(remain > 2)
+	{
+		
+		if()
+	}
 	return 0;
 }
